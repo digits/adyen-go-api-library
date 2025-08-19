@@ -29,6 +29,8 @@ type SourceOfFunds struct {
 	Description *string `json:"description,omitempty"`
 	// The type of the source of funds. Possible value: **business**.
 	Type *string `json:"type,omitempty"`
+	// MANUAL EDIT: amount
+	Amount Amount `json:"amount,omitempty"`
 }
 
 // NewSourceOfFunds instantiates a new SourceOfFunds object
@@ -180,6 +182,11 @@ func (o *SourceOfFunds) HasType() bool {
 // SetType gets a reference to the given string and assigns it to the Type field.
 func (o *SourceOfFunds) SetType(v string) {
 	o.Type = &v
+}
+
+// SetAmount gets a reference to the given Amount and assigns it to the Amount field.
+func (o *SourceOfFunds) SetAmount(v Amount) {
+	o.Amount = v
 }
 
 func (o SourceOfFunds) MarshalJSON() ([]byte, error) {
